@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Überraschung für Papa</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --accent: #f4b400;
+      --accent-soft: #fbe7a1;
+      --text: #f5f5f5;
+      --muted: #c7c7c7;
+      --card: #151a2b;
+      --highlight: #ff6b6b;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1f2945 0, #050814 55%, #02030a 100%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .wrapper {
+      max-width: 900px;
+      width: 100%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow);
+      padding: 32px 28px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glow {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(244,180,0,0.35), transparent 70%);
+      top: -80px;
+      right: -60px;
+      pointer-events: none;
+      filter: blur(1px);
+    }
+
+    .ticket-tag {
+      position: absolute;
+      top: 22px;
+      right: 26px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(5,8,20,0.85);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(10px);
+    }
+
+    .ticket-tag span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    header {
+      margin-bottom: 26px;
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      opacity: 0.9;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 4vw, 38px);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    h1 span.highlight {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 22px;
+      margin-top: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 18px 18px 16px;
+      border: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(244,180,0,0.18), transparent 55%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-title {
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin-bottom: 10px;
+    }
+
+    .concert-name {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .location {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent-soft);
+    }
+
+    .pill strong {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .date-big {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .date-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .hotel-name {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .hotel-city {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .nights {
+      font-size: 14px;
+      color: var(--accent-soft);
+      margin-bottom: 6px;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      font-size: 14px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .footer-note strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .signature {
+      font-size: 15px;
+      color: var(--accent-soft);
+    }
+
+    .qr-hint {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(199,199,199,0.8);
+    }
+
+    @media (max-width: 720px) {
+      .wrapper {
+        padding: 24px 18px 20px;
+        border-radius: 22px;
+      }
+
+      .ticket-tag {
+        position: static;
+        margin-bottom: 10px;
+        align-self: flex-start;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-note {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrapper">
+    <div class="glow"></div>
+
+    <div class="ticket-tag">
+      <span class="dot"></span>
+      <span>Exklusive Einladung</span>
+    </div>
+
+    <header>
+      <div class="eyebrow">Für meinen Papa</div>
+      <h1>
+        Ich lade dich zum
+        <span class="highlight">Andreas&nbsp;Gabalier Konzert</span> ein.
+      </h1>
+      <p class="subtitle">
+        Halte dir das Wochenende frei – alles ist organisiert: Konzert, Hotel und eine richtig gute Zeit zusammen.
+      </p>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <div class="card-inner">
+          <div class="card-title">Konzert</div>
+          <div class="concert-name">Andreas Gabalier Live</div>
+          <div class="location">Kitzbühel · Österreich</div>
+
+          <div class="info-row">
+            <div class="pill">
+              <strong>Datum</strong>
+              <span>21.08.2026</span>
+            </div>
+            <div class="pill">
+              <strong>Beginn</strong>
+              <span>18:30 Uhr</span>
+            </div>
+          </div>
+
+          <p style="font-size: 14px; color: var(--accent-soft); margin-top: 4px;">
+            Wir zwei, ein Sommerabend in Kitzbühel und jede Menge gute Musik.
+          </p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-inner">
+          <div class="card-title">Wochenende in Kitzbühel</div>
+          <div class="hotel-name">ERIKA Boutiquehotel Kitzbühel</div>
+          <div class="hotel-city">Kitzbühel · Österreich</div>
+
+          <div class="info-row">
+            <div>
+              <div class="date-big">21.–23.08.2026</div>
+              <div class="date-sub">Freitag bis Sonntag</div>
+            </div>
+          </div>
+
+          <div class="nights">
+            2 Übernachtungen · Frühstück & gemeinsame Zeit inklusive
+          </div>
+
+          <p style="font-size: 14px; color: var(--accent-soft);">
+            Nach dem Konzert fallen wir ins Hotelbett und genießen ein entspanntes Wochenende in den Bergen.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer-note">
+      <div>
+        <div class="qr-hint">Du bist offiziell eingeladen</div>
+        <div class="signature">
+          Ich freu mich riesig auf dieses Wochenende mit dir. <strong>Danke, dass du mein Papa bist.</strong>
+        </div>
+      </div>
+      <div class="qr-hint">
+        (Diese Seite hast du über den QR‑Code geöffnet)
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
